@@ -186,6 +186,27 @@ then
     sudo update-locale
 fi
 
+if [[ "$OBT_ID" == "OBT-AWS04" ]]
+then
+    expectedCmake=$( egrep -i '^CMAKE_VERSION=' ./settings.inc )
+    if [ -n "$expectedCmake" ]
+    then
+        case $expectedCmake in
+            3.31.0) export PATH="$HOME/.local/opt/cmake-3.31.0-linux-x86_64/bin:$PATH"
+                        ;;
+
+            4.4.0) export PATH="$HOME/.local/opt/cmake-4.4.0-linux-x86_64/bin:$PATH"
+                        ;;
+
+            *)  echo "Use system default CMake."
+                ;;
+
+        esac
+    fi
+    hash -r
+    #echo "Current CMake version is: $( cmake --version | head -n 1 | awk '{ print $3}'), path: $(type cmake)"
+fi
+
 export PATH=$PATH:/usr/local/bin:/bin:/usr/local/sbin:/sbin:/usr/sbin:/mnt/disk1/home/vamosax/bin:
 WriteLog "path:'${PATH}'" "${OBT_LOG_FILE}"
 
