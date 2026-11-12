@@ -3,9 +3,9 @@ BRANCHES_TO_TEST=( 'master' 'candidate-10.8.x' 'candidate-10.6.x' 'candidate-10.
 # For versioning
 RUN_1=("BRANCH_ID=master" "CMAKE_VERSION=4.4.0")
 RUN_2=("BRANCH_ID=candidate-10.8.x" "CMAKE_VERSION=4.4.0")
-RUN_3=("BRANCH_ID=candidate-10.6.x" "CMAKE_VERSION=3.11.0")
-RUN_4=("BRANCH_ID=candidate-10.4.x" "CMAKE_VERSION=3.11.0")
-RUN_5=("BRANCH_ID=candidate-10.2.x" "CMAKE_VERSION=3.11.0")
+RUN_3=("BRANCH_ID=candidate-10.6.x" "CMAKE_VERSION=3.31.0")
+RUN_4=("BRANCH_ID=candidate-10.4.x" "CMAKE_VERSION=3.31.0")
+RUN_5=("BRANCH_ID=candidate-10.2.x" "CMAKE_VERSION=3.31.0")
 
 if [[ "$BUILD_TYPE" == "RelWithDebInfo" ]]
 then
