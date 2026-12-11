@@ -21,6 +21,15 @@ VCPKG_ARCHIVE="vcpkg_downloads-$BRANCH_ID-coverity.zip"
 # Comment-out and/or update if VCPKG fails to download/build a package
 #CMAKE_EXTRA_PARAM=" -D USE_LIBMEMCACHED=OFF -D SUPPRESS_LIBMEMCACHED=ON"
 
+# Comment-out and/or update if build failed on duckdb dependencies
+CMAKE_EXTRA_PARAM=" ${CMAKE_EXTRA_PARAM} -DWSSQL2_SERVICE=ON -DUSE_OPENSSL=ON"
+
+# Comment-out and/or update if build failed on MySQL
+#CMAKE_EXTRA_PARAM=" ${CMAKE_EXTRA_PARAM} -DSUPPRESS_MYSQLEMBED=ON -DUSE_MYSQL=OFF"
+
+# Enable plugins but disable some
+CMAKE_EXTRA_PARAM=" -DINCLUDE_PLUGINS=ON ${CMAKE_EXTRA_PARAM} -DUSE_OPTIONAL=OFF -DUSE_CPPUNIT=ON -DSUPPRESS_V8EMBED=ON -DSUPPRESS_REMBED=ON -DVCPKG_AUTO_UPDATE_SUBMODULE=ON "
+
 # If it is 1 (default) then upload the result
 DO_UPLOAD=1
 
@@ -103,8 +112,8 @@ then
             echo "Coverity analysis already done. Skip it."
         else
         
-            export VCPKG_BINARY_SOURCES="clear;nuget,GitHub,readwrite"
-            export VCPKG_NUGET_REPOSITORY=https://github.com/hpcc-systems/vcpkg
+            export VCPKG_BINARY_SOURCES="clear;nuget,GitHub,read"
+            export VCPKG_NUGET_REPOSITORY="https://github.com/hpcc-systems/vcpkg"
             
             if [[ $DRY_RUN -ne 1 ]]
             then
@@ -140,6 +149,7 @@ then
                 fi
 
                 echo "cmake ..."
+                echo "  cmake -D CMAKE_BUILD_TYPE=RelWithDebInfo -DCONTAINERIZED=$CONTAINERIZED $CMAKE_EXTRA_PARAM ../HPCC-Platform"
                 cmake -D CMAKE_BUILD_TYPE=RelWithDebInfo -DCONTAINERIZED=$CONTAINERIZED $CMAKE_EXTRA_PARAM ../HPCC-Platform
 
                 echo "Build with ${NUMBER_OF_BUILD_THREADS} threads ..."

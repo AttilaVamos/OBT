@@ -2076,6 +2076,11 @@ then
     ${SUDO} cp /etc/HPCCSystems/environment.xml /etc/HPCCSystems/environment.xml.bak
     ${SUDO} sed -e 's/totalMemoryLimit="1073741824"/totalMemoryLimit="'${MEMSIZE}'"/g' -e 's/defaultMemoryLimit="0"/defaultMemoryLimit="'${MEMSIZE}'"/g' "/etc/HPCCSystems/environment.xml" > temp.xml && ${SUDO} mv -f temp.xml "/etc/HPCCSystems/environment.xml"
     
+    WriteLog "Patch environment.xml 'RoxieCluster' with 'maxEmptyLoopIterations=\"2500\"' for ${TARGET_PLATFORM} test" "${PERF_TEST_LOG}"
+    ${SUDO} xmlstarlet ed -L -P -i '//RoxieCluster[not(@maxEmptyLoopIterations)]' -t attr -n maxEmptyLoopIterations -v 2500 /etc/HPCCSystems/environment.xml
+
+    WriteLog "$( egrep -n -o 'maxEmptyLoopIterations=\".*\"' /etc/HPCCSystems/environment.xml)"  "${PERF_TEST_LOG}"
+
     WriteLog "Add 'farmSsl' Roxie Farm Process to environment.xml" "${PERF_TEST_LOG}"
     addTlsToRoxie
 
